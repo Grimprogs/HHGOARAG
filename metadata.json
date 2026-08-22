@@ -1,0 +1,6 @@
+{
+  "name": "Voice RAG Pipeline",
+  "description": "High-performance voice-enabled RAG web application with Sarvam STT, local in-process vector embeddings, hybrid retrieval, and streaming Gemini generation.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

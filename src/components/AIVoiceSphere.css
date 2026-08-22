@@ -1,0 +1,113 @@
+.ai-sphere-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  pointer-events: none; /* Let clicks pass through to controls underneath */
+}
+
+/* The Video Wrapper */
+.ai-sphere-video-wrapper {
+  position: relative;
+  width: 500px;
+  height: 500px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: auto; /* Re-enable clicks for the sphere itself */
+  cursor: pointer;
+}
+
+/* The actual video element */
+.ai-sphere-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  /* Optional: if the video bg isn't perfectly black, we can blend it */
+  mix-blend-mode: screen; 
+  /* Add a subtle drop shadow to the video itself */
+  filter: drop-shadow(0 0 20px rgba(10, 31, 24, 0.8));
+  transition: all 0.4s ease;
+}
+
+/* Overlay for glowing effects based on state */
+.ai-sphere-glow-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  pointer-events: none;
+  transition: all 0.4s ease;
+  mix-blend-mode: color-dodge;
+}
+
+/* =========================================
+   STATES 
+   ========================================= */
+
+/* State: Idle */
+.ai-sphere-video-wrapper.state-idle {
+  transform: scale(1);
+}
+.ai-sphere-video-wrapper.state-idle .ai-sphere-video {
+  filter: brightness(0.9) drop-shadow(0 0 20px rgba(10, 31, 24, 0.8));
+}
+
+/* State: Listening */
+.ai-sphere-video-wrapper.state-listening {
+  transform: scale(1.05);
+}
+.ai-sphere-video-wrapper.state-listening .ai-sphere-video {
+  filter: brightness(1.2) drop-shadow(0 0 30px rgba(255, 50, 100, 0.5));
+}
+.ai-sphere-video-wrapper.state-listening .ai-sphere-glow-overlay {
+  box-shadow: 0 0 60px 20px rgba(255, 50, 100, 0.2);
+  animation: pulse-glow-listening 1.5s ease-in-out infinite alternate;
+}
+
+/* State: Processing */
+.ai-sphere-video-wrapper.state-processing {
+  transform: scale(1.02);
+}
+.ai-sphere-video-wrapper.state-processing .ai-sphere-video {
+  filter: brightness(1.1) hue-rotate(-15deg) drop-shadow(0 0 40px rgba(255, 234, 0, 0.6));
+}
+.ai-sphere-video-wrapper.state-processing .ai-sphere-glow-overlay {
+  box-shadow: 0 0 80px 30px rgba(255, 234, 0, 0.15);
+}
+
+/* State: Speaking */
+.ai-sphere-video-wrapper.state-speaking {
+  transform: scale(1.1);
+}
+.ai-sphere-video-wrapper.state-speaking .ai-sphere-video {
+  filter: brightness(1.3) contrast(1.1) drop-shadow(0 0 50px rgba(255, 115, 0, 0.8));
+}
+.ai-sphere-video-wrapper.state-speaking .ai-sphere-glow-overlay {
+  box-shadow: 0 0 100px 40px rgba(255, 115, 0, 0.3);
+  animation: pulse-glow-speaking 0.5s ease-in-out infinite alternate;
+}
+
+/* =========================================
+   KEYFRAMES 
+   ========================================= */
+@keyframes pulse-glow-listening {
+  0% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+@keyframes pulse-glow-speaking {
+  0% { opacity: 0.6; transform: translate(-50%, -50%) scale(1.05); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+}
